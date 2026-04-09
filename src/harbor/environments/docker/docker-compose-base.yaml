@@ -7,5 +7,4 @@ services:
     deploy:
       resources:
         limits:
-          cpus: ${CPUS}
           memory: ${MEMORY}

@@ -775,6 +775,13 @@ class OpenHands(BaseInstalledAgent):
             print("No final_metrics found in trajectory")
 
     async def install(self, environment: BaseEnvironment) -> None:
+        # Skip install if OpenHands is already pre-installed in the image
+        check = await environment.exec(
+            command='/opt/openhands-venv/bin/python -m openhands.core.main --version 2>/dev/null',
+        )
+        if check.return_code == 0:
+            return
+
         await self.exec_as_root(
             environment,
             command="apt-get update && apt-get install -y curl git build-essential tmux",
@@ -804,7 +811,18 @@ class OpenHands(BaseInstalledAgent):
                 "source /opt/openhands-venv/bin/activate && "
                 "export SKIP_VSCODE_BUILD=true && "
                 f"{install_cmd} && "
-                "/opt/openhands-venv/bin/python -m openhands.core.main --version"
+                "/opt/openhands-venv/bin/python -m openhands.core.main --version && "
+                # Increase LocalRuntime _wait_until_alive timeout from 120s to 600s
+                # to handle slower ActionExecutor initialization under concurrency
+                "/opt/openhands-venv/bin/python -c '"
+                "import pathlib, glob; "
+                "[p.write_text(p.read_text().replace(\"stop_after_delay(120)\", \"stop_after_delay(600)\")) "
+                "for p in pathlib.Path(\"/opt/openhands-venv\").rglob(\"local_runtime.py\")]; "
+                # Disable Jupyter plugin - it hangs during concurrent initialization
+                "[p.write_text(p.read_text().replace(\"default=True\", \"default=False\")) "
+                "for p in pathlib.Path(\"/opt/openhands-venv\").rglob(\"agent_config.py\") "
+                "if \"enable_jupyter\" in p.read_text()]; "
+                "print(\"Patched timeout + disabled jupyter\")'"
             ),
         )
 

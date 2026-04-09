@@ -25,6 +25,23 @@ from harbor.models.trial.paths import EnvironmentPaths, TrialPaths
 from harbor.utils.env import resolve_env_vars
 
 
+def _rewrite_host_path(path: str) -> str:
+    """Rewrite a container-local path to a Docker-host path if HARBOR_DOCKER_HOST_PATH_MAP is set.
+
+    The env var format is "container_prefix:host_prefix", e.g. "/mnt:/dstack/persistent".
+    """
+    mapping = os.environ.get("HARBOR_DOCKER_HOST_PATH_MAP")
+    if not mapping:
+        return path
+    parts = mapping.split(":", 1)
+    if len(parts) != 2:
+        return path
+    container_prefix, host_prefix = parts
+    if path.startswith(container_prefix):
+        return host_prefix + path[len(container_prefix):]
+    return path
+
+
 def _sanitize_docker_image_name(name: str) -> str:
     """
     Sanitize a name to be a valid Docker image name.
@@ -139,9 +156,9 @@ class DockerEnvironment(BaseEnvironment):
         self._env_vars = DockerEnvironmentEnvVars(
             main_image_name=_sanitize_docker_image_name(f"hb__{environment_name}"),
             context_dir=str(self.environment_dir.resolve().absolute()),
-            host_verifier_logs_path=str(trial_paths.verifier_dir.resolve().absolute()),
-            host_agent_logs_path=str(trial_paths.agent_dir.resolve().absolute()),
-            host_artifacts_path=str(trial_paths.artifacts_dir.resolve().absolute()),
+            host_verifier_logs_path=_rewrite_host_path(str(trial_paths.verifier_dir.resolve().absolute())),
+            host_agent_logs_path=_rewrite_host_path(str(trial_paths.agent_dir.resolve().absolute())),
+            host_artifacts_path=_rewrite_host_path(str(trial_paths.artifacts_dir.resolve().absolute())),
             env_verifier_logs_path=str(EnvironmentPaths.verifier_dir),
             env_agent_logs_path=str(EnvironmentPaths.agent_dir),
             env_artifacts_path=str(EnvironmentPaths.artifacts_dir),
