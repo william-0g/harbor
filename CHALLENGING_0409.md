@@ -5,9 +5,9 @@
 - **Dataset:** jatinganhotra/SWE-bench_Verified-discriminative (challenging split)
 - **Total tasks:** 155
 - **Solved:** 22
-- **Not solved:** 131
-- **Exceptions:** 2
-- **Resolve rate:** 14.4%
+- **Not solved:** 133
+- **Exceptions:** 0
+- **Resolve rate:** 14.2%
 - **Job dir:** /mnt/harbor-jobs/2026-04-09__17-03-53
 
 ## Solved Tasks
@@ -167,6 +167,6 @@
 - sympy__sympy-22080
 - sympy__sympy-23413
 
-## Exceptions
+## Re-executed (previously exceptions, now not solved)
 - sphinx-doc__sphinx-8638
 - sphinx-doc__sphinx-9258
