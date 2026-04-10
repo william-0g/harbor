@@ -1,0 +1,172 @@
+# SWE-Bench Verified Challenging Subset Results (2026-04-09)
+
+- **Model:** qwen35 (openai/qwen35)
+- **Agent:** OpenHands 1.6.0
+- **Dataset:** jatinganhotra/SWE-bench_Verified-discriminative (challenging split)
+- **Total tasks:** 155
+- **Solved:** 22
+- **Not solved:** 131
+- **Exceptions:** 2
+- **Resolve rate:** 14.4%
+- **Job dir:** /mnt/harbor-jobs/2026-04-09__17-03-53
+
+## Solved Tasks
+- django__django-11206
+- django__django-11433
+- django__django-11728
+- django__django-12965
+- django__django-14792
+- django__django-15563
+- django__django-15916
+- django__django-16315
+- django__django-17084
+- matplotlib__matplotlib-20488
+- pytest-dev__pytest-5840
+- sphinx-doc__sphinx-8551
+- sphinx-doc__sphinx-8621
+- sphinx-doc__sphinx-9591
+- sympy__sympy-12489
+- sympy__sympy-13551
+- sympy__sympy-13615
+- sympy__sympy-13877
+- sympy__sympy-15599
+- sympy__sympy-17318
+- sympy__sympy-18698
+- sympy__sympy-19040
+
+## Not Solved Tasks
+- astropy__astropy-13033
+- astropy__astropy-13236
+- astropy__astropy-13398
+- astropy__astropy-13977
+- astropy__astropy-14182
+- astropy__astropy-14365
+- astropy__astropy-14369
+- astropy__astropy-14598
+- astropy__astropy-7606
+- astropy__astropy-8707
+- astropy__astropy-8872
+- django__django-10554
+- django__django-10999
+- django__django-11087
+- django__django-11138
+- django__django-11141
+- django__django-11149
+- django__django-11239
+- django__django-11400
+- django__django-11477
+- django__django-11734
+- django__django-11820
+- django__django-11885
+- django__django-12273
+- django__django-12308
+- django__django-12325
+- django__django-12406
+- django__django-13195
+- django__django-13212
+- django__django-13344
+- django__django-13512
+- django__django-13513
+- django__django-13794
+- django__django-13807
+- django__django-14011
+- django__django-14034
+- django__django-14155
+- django__django-14170
+- django__django-14315
+- django__django-14376
+- django__django-14404
+- django__django-14534
+- django__django-14631
+- django__django-14725
+- django__django-15098
+- django__django-15127
+- django__django-15252
+- django__django-15280
+- django__django-15503
+- django__django-15554
+- django__django-15629
+- django__django-15695
+- django__django-15732
+- django__django-15957
+- django__django-15973
+- django__django-16256
+- django__django-16263
+- django__django-16502
+- django__django-16560
+- django__django-16631
+- django__django-16667
+- django__django-16938
+- django__django-16950
+- matplotlib__matplotlib-20676
+- matplotlib__matplotlib-20826
+- matplotlib__matplotlib-21568
+- matplotlib__matplotlib-22871
+- matplotlib__matplotlib-23299
+- matplotlib__matplotlib-23476
+- matplotlib__matplotlib-24177
+- matplotlib__matplotlib-24870
+- matplotlib__matplotlib-25479
+- matplotlib__matplotlib-25960
+- matplotlib__matplotlib-26208
+- matplotlib__matplotlib-26466
+- mwaskom__seaborn-3069
+- mwaskom__seaborn-3187
+- psf__requests-6028
+- pydata__xarray-4687
+- pydata__xarray-6938
+- pydata__xarray-6992
+- pydata__xarray-7229
+- pylint-dev__pylint-4551
+- pylint-dev__pylint-4604
+- pylint-dev__pylint-4661
+- pylint-dev__pylint-4970
+- pylint-dev__pylint-6386
+- pylint-dev__pylint-7080
+- pylint-dev__pylint-8898
+- pytest-dev__pytest-10051
+- pytest-dev__pytest-10356
+- pytest-dev__pytest-5787
+- pytest-dev__pytest-6197
+- pytest-dev__pytest-7324
+- scikit-learn__scikit-learn-14629
+- scikit-learn__scikit-learn-25747
+- scikit-learn__scikit-learn-26194
+- sphinx-doc__sphinx-10323
+- sphinx-doc__sphinx-10435
+- sphinx-doc__sphinx-10614
+- sphinx-doc__sphinx-11510
+- sphinx-doc__sphinx-7462
+- sphinx-doc__sphinx-7590
+- sphinx-doc__sphinx-7748
+- sphinx-doc__sphinx-7985
+- sphinx-doc__sphinx-8056
+- sphinx-doc__sphinx-8265
+- sphinx-doc__sphinx-8548
+- sphinx-doc__sphinx-9229
+- sphinx-doc__sphinx-9230
+- sphinx-doc__sphinx-9461
+- sphinx-doc__sphinx-9602
+- sphinx-doc__sphinx-9658
+- sympy__sympy-13031
+- sympy__sympy-13091
+- sympy__sympy-13798
+- sympy__sympy-13852
+- sympy__sympy-13974
+- sympy__sympy-14248
+- sympy__sympy-15976
+- sympy__sympy-16597
+- sympy__sympy-17630
+- sympy__sympy-18199
+- sympy__sympy-20428
+- sympy__sympy-20438
+- sympy__sympy-20916
+- sympy__sympy-21596
+- sympy__sympy-21612
+- sympy__sympy-21930
+- sympy__sympy-22080
+- sympy__sympy-23413
+
+## Exceptions
+- sphinx-doc__sphinx-8638
+- sphinx-doc__sphinx-9258
