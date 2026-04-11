@@ -776,8 +776,9 @@ class OpenHands(BaseInstalledAgent):
 
     async def install(self, environment: BaseEnvironment) -> None:
         # Skip install if OpenHands is already pre-installed in the image
+        # Run from /tmp to avoid /testbed polluting sys.path (e.g. psf/requests)
         check = await environment.exec(
-            command='/opt/openhands-venv/bin/python -m openhands.core.main --version 2>/dev/null',
+            command='cd /tmp && /opt/openhands-venv/bin/python -m openhands.core.main --version 2>/dev/null',
         )
         if check.return_code == 0:
             return
@@ -1009,6 +1010,8 @@ class OpenHands(BaseInstalledAgent):
             "SANDBOX_VOLUMES=${PWD}:/workspace:rw",
             # Set user, in case agent runs as non-root
             "USER=`id -un`",
+            # Run from /tmp to prevent /testbed from polluting sys.path (fixes psf/requests import conflicts)
+            "cd /tmp &&",
             "/opt/openhands-venv/bin/python -m openhands.core.main",
             f"--task={escaped_instruction}",
         ]
